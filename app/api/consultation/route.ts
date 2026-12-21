@@ -60,8 +60,8 @@ export async function POST(req: NextRequest) {
       const resend = new Resend(process.env.RESEND_API_KEY);
       await resend.emails.send({
         from: `MSD Solicitors Website <noreply@${process.env.EMAIL_FROM_DOMAIN ?? "msdsolicitors.co.uk"}>`,
-        to: toEmail,
-        replyTo: email,
+        to: [toEmail],
+        reply_to: email,
         subject: `New Consultation Request — ${service} — ${fullName}`,
         text: [
           `Name: ${fullName}`,
@@ -70,7 +70,7 @@ export async function POST(req: NextRequest) {
           `Service: ${service}`,
           `Preferred Date/Time: ${preferredDateTime ?? "Not specified"}`,
           "",
-          `Message:`,
+          "Message:",
           message,
         ].join("\n"),
       });

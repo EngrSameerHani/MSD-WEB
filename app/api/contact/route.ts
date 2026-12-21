@@ -1,10 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 
-// Simple in-memory rate limiter
 const rateMap = new Map<string, { count: number; reset: number }>();
 const RATE_LIMIT = 5;
-const RATE_WINDOW_MS = 60 * 1000; // 1 minute
+const RATE_WINDOW_MS = 60 * 1000;
 
 function checkRateLimit(ip: string): boolean {
   const now = Date.now();
@@ -26,7 +25,6 @@ const schema = z.object({
 });
 
 export async function POST(req: NextRequest) {
-  // Rate limiting
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0] ?? "unknown";
   if (!checkRateLimit(ip)) {
     return NextResponse.json({ error: "Too many requests" }, { status: 429 });
@@ -46,13 +44,10 @@ export async function POST(req: NextRequest) {
 
   const { fullName, email, message, _hp } = result.data;
 
-  // Honeypot check
   if (_hp) {
-    return NextResponse.json({ ok: true }); // Silently succeed
+    return NextResponse.json({ ok: true });
   }
 
-  // Send email
-  // Uses Resend if RESEND_API_KEY is set, otherwise logs to console
   const toEmail = process.env.CONTACT_EMAIL_TO ?? "info@msdsolicitors.co.uk";
 
   if (process.env.RESEND_API_KEY) {
@@ -61,14 +56,14 @@ export async function POST(req: NextRequest) {
       const resend = new Resend(process.env.RESEND_API_KEY);
       await resend.emails.send({
         from: `MSD Solicitors Website <noreply@${process.env.EMAIL_FROM_DOMAIN ?? "msdsolicitors.co.uk"}>`,
-        to: toEmail,
-        replyTo: email,
+        to: [toEmail],
+        reply_to: email,
         subject: `New Contact Enquiry from ${fullName}`,
         text: [
           `Name: ${fullName}`,
           `Email: ${email}`,
           "",
-          `Message:`,
+          "Message:",
           message,
         ].join("\n"),
       });
@@ -77,7 +72,6 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Email delivery failed" }, { status: 500 });
     }
   } else {
-    // Development fallback — log to console
     console.log("[Contact Form]", { fullName, email, message });
   }
 
