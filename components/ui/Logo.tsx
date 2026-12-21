@@ -19,7 +19,7 @@ export default function Logo({ variant = "light", className, height = 44 }: Logo
       aria-label="MSD Solicitors — Home"
     >
       <Image
-        src="/logo.avif"
+        src="/logo.png"
         alt="MSD Solicitors"
         height={height}
         width={height * 4}

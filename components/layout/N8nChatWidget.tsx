@@ -156,10 +156,9 @@ export default function N8nChatWidget() {
         aria-modal="true"
         aria-hidden={!open}
         className={cn(
-          // Position — sits above WhatsApp button (which is at bottom-6)
-          // Desktop: fixed bottom-right; Mobile: full-width near bottom
+          // Position — opens above the launcher button at bottom-6
           "fixed z-[60] transition-all duration-300 ease-out",
-          "right-4 bottom-[5.5rem]",
+          "right-4 bottom-24",
           "w-[360px] max-w-[calc(100vw-2rem)]",
           "sm:w-[380px]",
           open
@@ -343,10 +342,8 @@ export default function N8nChatWidget() {
         aria-label={open ? "Close AI assistant" : "Open AI assistant"}
         aria-expanded={open}
         className={cn(
-          // Position: bottom-right, above WhatsApp button
-          // WhatsApp is at bottom-6 (1.5rem = 24px), h-14 (56px) → top of WA = 80px from bottom
-          // We sit above: bottom-[5.5rem] = 88px, our h-14 = 56px
-          "fixed z-[60] bottom-[5.5rem] right-5",
+          // Now at bottom-6 right-5 — same position WhatsApp was
+          "fixed z-[60] bottom-6 right-5",
           "w-14 h-14 rounded-full",
           "flex items-center justify-center",
           "shadow-[0_4px_20px_rgba(11,31,63,0.35)]",

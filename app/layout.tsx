@@ -4,7 +4,6 @@ import "./globals.css";
 import { siteConfig } from "@/content/site";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import WhatsAppButton from "@/components/layout/WhatsAppButton";
 import CookieBanner from "@/components/layout/CookieBanner";
 import N8nChatWidget from "@/components/layout/N8nChatWidget";
 
@@ -41,6 +40,12 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: siteConfig.name }],
   creator: siteConfig.name,
+  icons: {
+    icon: [
+      { url: "/favicon.png", type: "image/png" },
+    ],
+    apple: "/favicon.png",
+  },
   openGraph: {
     type: "website",
     locale: "en_GB",
@@ -48,7 +53,7 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     title: `${siteConfig.name} | Immigration & Family Law Solicitors London`,
     description: siteConfig.description,
-    images: [{ url: siteConfig.og.image, width: 1200, height: 630, alt: siteConfig.name }],
+    images: [{ url: "/logo.png", width: 1200, height: 630, alt: siteConfig.name }],
   },
   twitter: {
     card: "summary_large_image",
@@ -76,7 +81,6 @@ export default function RootLayout({
         <Header />
         <main id="main-content">{children}</main>
         <Footer />
-        <WhatsAppButton />
         <CookieBanner />
         <N8nChatWidget />
       </body>
