@@ -13,8 +13,8 @@ export const metadata: Metadata = {
 };
 
 const values = [
-  { icon: Award, title: "Professional Growth", description: "We invest in our team's development and support continuous learning." },
-  { icon: Heart, title: "Supportive Culture", description: "A collaborative environment where everyone's contribution is valued." },
+  { icon: Award,     title: "Professional Growth",   description: "We invest in our team's development and support continuous learning." },
+  { icon: Heart,     title: "Supportive Culture",    description: "A collaborative environment where everyone's contribution is valued." },
   { icon: Lightbulb, title: "Innovative Thinking", description: "We encourage fresh ideas and modern approaches to legal practice." },
   { icon: Users, title: "Client Focus", description: "Every team member plays a role in delivering outstanding client service." },
 ];

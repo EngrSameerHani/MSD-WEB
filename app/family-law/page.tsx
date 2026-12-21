@@ -34,7 +34,7 @@ export default function FamilyLawPage() {
         <div className="relative z-10 container-msd w-full pt-24">
           <Breadcrumbs items={[{ label: "Family Law" }]} />
           <h1 className="font-serif font-bold text-white text-[2rem] md:text-[2.8rem] lg:text-[3.2rem] leading-tight mt-3">Family Law</h1>
-          <p className="text-white/75 text-[14px] md:text-base mt-2">Compassionate support for life's important decisions.</p>
+          <p className="text-white/75 text-[14px] md:text-base mt-2">Compassionate support for life&apos;s important decisions.</p>
           <div className="mt-4 h-[3px] w-12 bg-[#C9A24B] rounded-full" />
         </div>
       </section>
