@@ -12,7 +12,9 @@ export default function WhatsAppButton() {
       rel="noopener noreferrer"
       aria-label="Chat with us on WhatsApp"
       className={[
-        "fixed bottom-6 right-5 z-40",
+        // Stacked above chatbot launcher (bottom-[5.5rem] = 88px, h-14 = 56px → top at 144px)
+        // So WhatsApp sits at bottom-[9rem] = 144px, with 4px gap above chatbot
+        "fixed bottom-[9rem] right-5 z-40",
         "flex items-center justify-center",
         "w-14 h-14 rounded-full",
         "bg-[#25D366] text-white",
@@ -20,8 +22,6 @@ export default function WhatsAppButton() {
         "hover:scale-110 hover:shadow-[0_6px_28px_rgba(37,211,102,0.55)]",
         "transition-all duration-200",
         "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#25D366] focus-visible:ring-offset-2",
-        // Keep above cookie banner on mobile
-        "md:bottom-6",
       ].join(" ")}
     >
       <MessageCircle className="w-7 h-7" aria-hidden="true" fill="currentColor" />
